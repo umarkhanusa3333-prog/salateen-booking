@@ -1,0 +1,275 @@
+  <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Umar — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#0f1720;
+      --muted:#9aa4b2;
+      --accent:#6ee7b7; /* neon mint */
+      --accent-2:#7c5cff; /* purple */
+      --glass: rgba(255,255,255,0.03);
+      --radius:16px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,92,255,0.08), transparent),
+                  radial-gradient(900px 400px at 90% 90%, rgba(110,231,183,0.04), transparent),
+                  var(--bg);
+      color:#e6eef6;
+      line-height:1.45;
+      padding:32px;
+      transition:background .3s ease;
+    }
+    .container{max-width:1100px;margin:0 auto;}
+
+    /* Header / Nav */
+    header{
+      display:flex;align-items:center;justify-content:space-between;margin-bottom:36px;
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:grid;place-items:center;font-weight:800;color:#081018;font-size:20px;font-family:'Space Grotesk',sans-serif;box-shadow:0 6px 24px rgba(124,92,255,0.12),0 2px 6px rgba(14,18,24,0.6);
+    }
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    nav a:hover{color:var(--accent)}
+    .cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#041018;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:32px;align-items:center;margin-bottom:40px}
+    .intro h1{margin:0;font-size:44px;letter-spacing:-0.02em}
+    .intro p{color:var(--muted);margin-top:12px;font-size:16px}
+    .profile-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:14px;backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.02), 0 8px 30px rgba(2,6,23,0.6)}
+    .profile-card img{width:100%;height:260px;object-fit:cover;border-radius:10px}
+    .profile-meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+    .meta-left{line-height:1}
+    .meta-left h3{margin:0}
+    .meta-left p{margin:4px 0 0;color:var(--muted)}
+
+    /* Sections */
+    section{margin-bottom:44px}
+    .section-title{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .section-title h2{margin:0;font-size:20px}
+    .section-title .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(90deg,var(--accent),var(--accent-2));box-shadow:0 6px 20px rgba(124,92,255,0.12)}
+
+    /* Projects grid */
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .project{background:var(--card);padding:16px;border-radius:12px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,0.02);transition:transform .28s ease,box-shadow .28s ease}
+    .project:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+    .project .thumb{height:140px;border-radius:10px;overflow:hidden;margin-bottom:12px}
+    .project img{width:100%;height:100%;object-fit:cover}
+    .project h3{margin:0 0 6px}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+    .project .tags{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);color:var(--muted)}
+
+    /* Skills */
+    .skills{display:flex;gap:12px;flex-wrap:wrap}
+    .skill{background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);padding:10px 12px;border-radius:999px;font-weight:600;color:var(--muted)}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 380px;gap:18px}
+    form{background:var(--card);padding:18px;border-radius:12px}
+    label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+    input,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit;font-size:14px}
+    textarea{min-height:120px}
+    .submit{margin-top:10px;display:inline-block;padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#041018;border:none;cursor:pointer}
+
+    footer{color:var(--muted);text-align:center;padding:18px 0}
+
+    /* Responsive */
+    @media (max-width:960px){
+      .hero{grid-template-columns:1fr}
+      .projects-grid{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      body{padding:18px}
+      nav{display:none}
+      header{align-items:flex-start}
+      .projects-grid{grid-template-columns:1fr}
+      .logo{width:48px;height:48px;font-size:18px}
+      .intro h1{font-size:28px}
+    }
+
+    /* Small animations */
+    .fade-up{opacity:0;transform:translateY(10px);animation:fadeUp .8s forwards}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+
+    .glow{position:relative}
+    .glow:after{content:'';position:absolute;inset:-30px;border-radius:20px;filter:blur(40px);opacity:.35;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:-1}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">U</div>
+        <div>
+          <div style="font-weight:700">Umar khan</div>
+          <div style="font-size:13px;color:var(--muted)">Creative Developer & Software Engineer</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#contact">Hire Me</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero / About -->
+      <section class="hero">
+        <div class="intro fade-up">
+          <h1>Hi, I'm Umar khan — I build beautiful web experiences.</h1>
+          <p>Modern frontend developer focused on responsive interfaces, performance, and delightful interactions. I turn ideas into pixel-perfect and accessible products.</p>
+          <div style="margin-top:18px;display:flex;gap:10px;align-items:center">
+            <a class="cta" href="#projects">View Projects</a>
+            <a style="color:var(--muted);text-decoration:none;font-weight:700" href="#contact">Let's talk →</a>
+          </div>
+
+          <div style="margin-top:22px;display:flex;gap:12px;align-items:center">
+            <div style="background:var(--glass);padding:12px;border-radius:12px">📧 umarkhanusa3333@gmail.com</div>
+            <div style="background:var(--glass);padding:12px;border-radius:12px">📍 Pakistan</div>
+          </div>
+        </div>
+
+        <aside class="profile-card glow fade-up" style="animation-delay:.12s">
+          <img src="um.jpg" alt="Profile photo">
+          <div class="profile-meta">
+            <div class="meta-left">
+              <h3>Umar khan</h3>
+              <p>Frontend Developer • React, HTML, CSS, JavaScript</p>
+            </div>
+            <div style="text-align:right">
+              <div style="font-weight:800;color:var(--accent);font-size:18px">Open to work</div>
+              <div style="color:var(--muted);font-size:13px">Available for remote</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects">
+        <div class="section-title"><div class="dot"></div><h2>Projects</h2></div>
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project fade-up">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Project thumbnail"></div>
+            <h3>Modern Landing Page</h3>
+            <p>A performance-focused marketing landing page with smooth animations and A/B tested CTAs.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project fade-up" style="animation-delay:.06s">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Project thumbnail"></div>
+            <h3>UI Component Library</h3>
+            <p>Reusable components created with accessibility and theming in mind. Used across multiple products.</p>
+            <div class="tags"><span class="tag">React</span><span class="tag">Design Systems</span></div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project fade-up" style="animation-delay:.12s">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Project thumbnail"></div>
+            <h3>Booking App</h3>
+            <p>A small booking dashboard with calendar sync, optimistic updates and offline support.</p>
+            <div class="tags"><span class="tag">PWA</span><span class="tag">JS</span></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills">
+        <div class="section-title"><div class="dot"></div><h2>Skills</h2></div>
+        <div class="skills">
+          <div class="skill">HTML &amp; Semantic Markup</div>
+          <div class="skill">CSS — Flexbox & Grid</div>
+          <div class="skill">Responsive Design</div>
+          <div class="skill">JavaScript (ES6+)</div>
+          <div class="skill">React &amp; Component Design</div>
+          <div class="skill">Performance Optimization</div>
+          <div class="skill">Accessibility (a11y)</div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <div class="section-title"><div class="dot"></div><h2>Contact</h2></div>
+        <div class="contact-grid">
+          <form id="contactForm" onsubmit="return false;">
+            <label for="name">Your name</label>
+            <input id="name" placeholder="e.g. Umar" required>
+
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="umar@example.com" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Tell me about the project..."></textarea>
+
+            <button class="submit" id="sendBtn">Send Message</button>
+            <div id="status" style="margin-top:10px;color:var(--muted)"></div>
+          </form>
+
+          <aside style="background:var(--card);padding:18px;border-radius:12px">
+            <h3 style="margin-top:0">Get in touch</h3>
+            <p style="color:var(--muted)">Prefer email? Send me a message at <strong>umarkhanusa3333@gmail.com</strong> or connect on LinkedIn.</p>
+
+            <div style="margin-top:12px;display:flex;gap:10px">
+              <a style="text-decoration:none;padding:10px;border-radius:10px;background:rgba(255,255,255,0.02);font-weight:700" href="#">LinkedIn</a>
+              <a style="text-decoration:none;padding:10px;border-radius:10px;background:rgba(255,255,255,0.02);font-weight:700" href="#">GitHub</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Umar — Built with care.</div>
+    </footer>
+  </div>
+
+  <script>
+    // Small JS for interactions
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple form fake-send (client-only)
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('status');
+    document.getElementById('sendBtn').addEventListener('click', ()=>{
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      if(!name||!email){ status.textContent = 'Please provide name and email.'; return; }
+      status.textContent = 'Sending...';
+      // Simulate send
+      setTimeout(()=>{
+        status.textContent = 'Thanks, '+ (name.split(' ')[0]||name) + '! I will reply soon.';
+        form.reset();
+      },900);
+    });
+
+    // Reveal animations when in viewport
+    const observers = document.querySelectorAll('.fade-up');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.style.animationPlayState='running'; });
+    },{threshold:.12});
+    observers.forEach(n=>{ n.style.animationPlayState='paused'; io.observe(n); });
+  </script>
+</body>
+</html>
